@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Busca de Preços Brasil</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:
+    linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    min-height:100vh;
+    color:white;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:'';
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:#ff6600;
+    filter:blur(180px);
+    top:-100px;
+    left:-100px;
+    opacity:0.25;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:#00bfff;
+    filter:blur(180px);
+    bottom:-100px;
+    right:-100px;
+    opacity:0.20;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    position:relative;
+    z-index:1;
+}
+
+header{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+header h1{
+    font-size:48px;
+    font-weight:700;
+    margin-bottom:10px;
+    background:linear-gradient(to right,#ff8800,#ff3300);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+header p{
+    color:#cbd5e1;
+    font-size:17px;
+}
+
+.search-area{
+    margin-top:40px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:25px;
+    display:flex;
+    gap:15px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+
+.search-area input{
+    flex:1;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+.search-area input::placeholder{
+    color:#cbd5e1;
+}
+
+.search-area button{
+    padding:18px 30px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(135deg,#ff6600,#ff3300);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.search-area button:hover{
+    transform:scale(1.05);
+}
+
+.results{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    padding:25px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:#ff6600;
+    border-radius:50%;
+    top:-60px;
+    right:-60px;
+    opacity:0.15;
+}
+
+.card h2{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#cbd5e1;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.card a{
+    display:inline-block;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#ff6600,#ff3300);
+    color:white;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.card a:hover{
+    transform:scale(1.05);
+}
+
+.donation-box{
+    margin-top:60px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:30px;
+    padding:35px;
+    text-align:center;
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.donation-box h2{
+    font-size:32px;
+    margin-bottom:15px;
+    color:#ffb703;
+}
+
+.donation-box p{
+    color:#e2e8f0;
+    margin-bottom:25px;
+    line-height:1.7;
+}
+
+.pix-box{
+    background:rgba(0,0,0,0.3);
+    padding:18px;
+    border-radius:18px;
+    margin-bottom:20px;
+    font-size:18px;
+    font-weight:600;
+    color:#00ffcc;
+    word-break:break-all;
+}
+
+.copy-btn{
+    border:none;
+    padding:15px 30px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#00c853,#00e676);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.copy-btn:hover{
+    transform:scale(1.05);
+}
+
+footer{
+    text-align:center;
+    padding:40px 20px;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+    header h1{
+        font-size:35px;
+    }
+
+    .search-area{
+        flex-direction:column;
+    }
+
+    .search-area button{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>🛒 Busca de Preços Brasil</h1>
+    <p>
+        Compare preços nas maiores lojas online do Brasil e encontre as melhores ofertas rapidamente.
+    </p>
+</header>
+
+<div class="search-area">
+
+    <input 
+    type="text" 
+    id="produto" 
+    placeholder="Digite o nome do produto..."
+    >
+
+    <button onclick="buscarProduto()">
+        Pesquisar
+    </button>
+
+</div>
+
+<div class="results" id="resultado"></div>
+
+<div class="donation-box">
+
+    <h2>❤️ Apoie Este Projeto</h2>
+
+    <p>
+        Este aplicativo foi criado para ajudar milhares de pessoas a economizar nas compras online.
+        <br><br>
+        Se este projeto te ajudou de alguma forma, considere fazer uma pequena doação via PIX para apoiar melhorias futuras, novos recursos e manter tudo funcionando gratuitamente 🙏
+    </p>
+
+    <div class="pix-box" id="pixKey">
+        cyber.oi@yahoo.com
+    </div>
+
+    <button class="copy-btn" onclick="copiarPix()">
+        Copiar Chave PIX
+    </button>
+
+</div>
+
+<footer>
+    © 2026 Busca de Preços Brasil • Desenvolvido com ❤️
+</footer>
+
+</div>
+
+<script>
+
+const lojas = [
+
+{
+    nome:"Mercado Livre",
+    url:"https://lista.mercadolivre.com.br/"
+},
+
+{
+    nome:"Amazon Brasil",
+    url:"https://www.amazon.com.br/s?k="
+},
+
+{
+    nome:"Shopee",
+    url:"https://shopee.com.br/search?keyword="
+},
+
+{
+    nome:"Magazine Luiza",
+    url:"https://www.magazineluiza.com.br/busca/"
+},
+
+{
+    nome:"Americanas",
+    url:"https://www.americanas.com.br/busca/"
+},
+
+{
+    nome:"Casas Bahia",
+    url:"https://www.casasbahia.com.br/busca/"
+},
+
+{
+    nome:"AliExpress",
+    url:"https://pt.aliexpress.com/wholesale?SearchText="
+},
+
+{
+    nome:"KaBuM!",
+    url:"https://www.kabum.com.br/busca/"
+},
+
+{
+    nome:"Carrefour",
+    url:"https://www.carrefour.com.br/busca/"
+},
+
+{
+    nome:"Submarino",
+    url:"https://www.submarino.com.br/busca/"
+}
+
+];
+
+function buscarProduto(){
+
+    const produto = document
+    .getElementById("produto")
+    .value
+    .trim();
+
+    const resultado = document
+    .getElementById("resultado");
+
+    resultado.innerHTML = "";
+
+    if(produto === ""){
+        alert("Digite um produto para pesquisar.");
+        return;
+    }
+
+    lojas.forEach(loja => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+        
+        <h2>${loja.nome}</h2>
+
+        <p>
+            Pesquisar preços do produto nas ofertas da loja.
+        </p>
+
+        <a 
+        href="${loja.url}${encodeURIComponent(produto)}" 
+        target="_blank"
+        >
+            Ver Ofertas
+        </a>
+
+        `;
+
+        resultado.appendChild(card);
+
+    });
+
+}
+
+function copiarPix(){
+
+    const chave = "cyber.oi@yahoo.com";
+
+    navigator.clipboard.writeText(chave);
+
+    alert("Chave PIX copiada com sucesso ❤️");
+
+}
+
+</script>
+
+</body>
+</html>
